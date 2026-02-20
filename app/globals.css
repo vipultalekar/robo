@@ -1,0 +1,155 @@
+@import "tailwindcss";
+
+@theme {
+    --color-base-dark: #0b0b0b;
+    --color-accent-metal: #B71C1C;
+    --color-neutral-carbon: #2a2a2a;
+    --color-neutral-steel: #3a3a3a;
+    --color-text-primary: #e0e0e0;
+    --color-text-secondary: #888888;
+    --color-text-muted: #555555;
+
+    --font-heading: "Orbitron", monospace;
+    --font-body: "Rajdhani", sans-serif;
+}
+
+/* ===== BASE RESETS ===== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    background-color: #0b0b0b;
+    color: #e0e0e0;
+}
+
+body {
+    font-family: var(--font-body);
+    background-color: #0b0b0b;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+/* ===== CUSTOM SCROLLBAR ===== */
+::-webkit-scrollbar {
+    width: 4px;
+}
+
+::-webkit-scrollbar-track {
+    background: #0b0b0b;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #2a2a2a;
+    border-radius: 2px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #B71C1C;
+}
+
+/* ===== SELECTION ===== */
+::selection {
+    background: rgba(183, 28, 28, 0.3);
+    color: #e0e0e0;
+}
+
+/* ===== UTILITY CLASSES ===== */
+.font-heading {
+    font-family: var(--font-heading);
+}
+
+.font-body {
+    font-family: var(--font-body);
+}
+
+/* ===== HUD TEXT GLOW ===== */
+.hud-glow {
+    text-shadow: 0 0 20px rgba(183, 28, 28, 0.3), 0 0 40px rgba(183, 28, 28, 0.1);
+}
+
+/* ===== SCAN LINE EFFECT ===== */
+.scanlines::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: repeating-linear-gradient(0deg,
+            transparent,
+            transparent 2px,
+            rgba(0, 0, 0, 0.03) 2px,
+            rgba(0, 0, 0, 0.03) 4px);
+    pointer-events: none;
+    z-index: 1;
+}
+
+/* ===== GLASSMORPHISM ===== */
+.glass {
+    background: rgba(11, 11, 11, 0.6);
+    backdrop-filter: blur(12px) saturate(120%);
+    -webkit-backdrop-filter: blur(12px) saturate(120%);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+}
+
+/* ===== NOISE OVERLAY ===== */
+.bg-noise {
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+    opacity: 0.03;
+    pointer-events: none;
+    z-index: 50;
+    position: fixed;
+    inset: 0;
+}
+
+/* ===== HIDE DEFAULT CURSOR ===== */
+@media (pointer: fine) {
+    body {
+        cursor: none;
+    }
+
+    a,
+    button {
+        cursor: none;
+    }
+}
+
+/* ===== REDUCED MOTION ===== */
+@media (prefers-reduced-motion: reduce) {
+    * {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+}
+
+/* ===== CORNER BRACKETS (HUD DETAIL) ===== */
+.corner-brackets {
+    position: relative;
+}
+
+.corner-brackets::before,
+.corner-brackets::after {
+    content: "";
+    position: absolute;
+    width: 12px;
+    height: 12px;
+    border-color: rgba(183, 28, 28, 0.4);
+    border-style: solid;
+    pointer-events: none;
+}
+
+.corner-brackets::before {
+    top: -1px;
+    left: -1px;
+    border-width: 1px 0 0 1px;
+}
+
+.corner-brackets::after {
+    bottom: -1px;
+    right: -1px;
+    border-width: 0 1px 1px 0;
+}
